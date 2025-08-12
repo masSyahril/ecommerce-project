@@ -40,21 +40,25 @@ class Auth extends BaseController
         }
     }
 
-    public function register()
-    {
-        return view('auth/register');
-    }
 
     public function registerSave()
     {
-        $userModel = new UserModel();
-        $userModel->save([
-            'username' => $this->request->getPost('username'),
-            'email'    => $this->request->getPost('email'),
-            'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+        // $userModel = new UserModel();
+        // $userModel->save([
+        //     'username' => $this->request->getPost('username'),
+        //     'email'    => $this->request->getPost('email'),
+        //     'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+        //     'created_at' => date('Y-m-d H:i:s'),
+        // ]);
+        // return redirect()->to('/login')->with('success', 'Registered successfully!');
+$user = new UserModel();
+$user->save([
+            'username' => $this->request->getVar('username'),
+            'email'    => $this->request->getVar('email'),
+            'password' => password_hash($this->request->getVar('password'), PASSWORD_DEFAULT),
             'created_at' => date('Y-m-d H:i:s'),
         ]);
-        return redirect()->to('/login')->with('success', 'Registered successfully!');
+           return redirect()->to('/login')->with('success', 'Registered successfully!');
     }
 
     public function logout()

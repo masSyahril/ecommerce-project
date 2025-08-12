@@ -27,8 +27,8 @@
       </div>
     <?php endif; ?>
 
-    <form method="post" action="<?= base_url('/register/save') ?>" class="space-y-6">
-
+    <form method="post" action="/register/save" class="space-y-6">
+ <?php csrf_field(); ?>
       <div>
         <label class="block mb-2 text-lg">Full Name</label>
         <input type="text" name="username" placeholder="Your name"

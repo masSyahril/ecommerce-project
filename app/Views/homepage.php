@@ -357,6 +357,11 @@
                     <p class="text-sm font-semibold">Guest</p>
                     <a href="login" class="text-xs text-green-600 hover:underline">Login</a>
                   <?php endif; ?>
+               <?php if(session()->get('loggedIn')): ?>
+               <div>
+                <a href="/logout" class="text-xs text-green-600 hover:underline">logout</a>
+               </div>
+               <?php endif; ?>
                 </div>
               </div>
             </div>

@@ -19,7 +19,6 @@ $routes->get('homepage', function () {
 });
 
 $routes->post('/', 'Home::index');
-$routes->get('/logout', 'Login::logout');
 $routes->get('/homepage', 'Home::index');
 $routes->get('/registration', 'Registration::index');
 
